@@ -19,11 +19,24 @@ plainly, then follow his instruction.
 - **Ready, compiled, not uploaded:** show pattern v7.15, test tool `TrivisionHWTest_v09`,
   and `CCW-1rpm-test_v7_16`: all twelve together, one full turn at 1 RPM CCW on the
   command `g`, eased over 45 degrees each end; anything typed stops it gently.
-- **Next, at the bench (Joel present, each upload approved):** 24 V off, upload HWTest
-  v09; set every current dial to 1.00 V; square the prisms by hand; `n` nudges each
-  prism in turn to confirm direction and order; if any is reversed or out of order,
-  its four printed tables go into the sync test first; then upload the sync test and
-  type `g`.
+- **Next, at the bench (Joel present, each upload approved; sequence approved by Joel
+  2026-11-29):** (1) 24 V off, square every prism by hand: the drivers hold the motors
+  whenever 24 V is on, so a prism cannot be turned by hand under power. (2) Upload HWTest
+  v09, confirm the banner. (3) 24 V on, check the row is still square, set every dial to
+  1.00 V. (4) `n` nudges each prism in turn; record direction and position. (5) `t1`
+  turns one prism a full face, the first look at a motor at cruise since the rewiring.
+  (6) Copy the printed tables before closing the serial window. (7) A reversed prism
+  means a fork of the sync test (v7.17) with the four tables pasted in; order alone needs
+  no change for a unison test. (8) 24 V off, upload the sync test, 24 V on, check the row,
+  type `g`. After a stall in the sync test, do not use `f` or `b` (they move all twelve
+  and keep the mismatch): 24 V off and square by hand.
+- **Bench cautions (2026-11-29):** touch motor wires only with 24 V off (unplugging a
+  motor from a powered driver can destroy it). At power-on each motor settles on the
+  nearest of its rest points, 7.2 degrees apart, so a prism can land up to 3.6 degrees
+  from where it was set (expected from the driver's start-up, not yet observed here). At
+  4.45 in pitch, neighbours 7.2 degrees apart in unison clear by 0.051 in and touch at
+  10 degrees; at 4.70 in the gap is 0.301 in; at 5.12 in they never touch. Measure the
+  shaft pitch at the bench.
 - **Toolchain (2026-10-17):** AVR board package 1.8.8 (newest); arduino-cli 1.5.1 (newest,
   updated 2026-10-17; the three new sketches rebuild to identical sizes); Arduino IDE 2.3.10 (newest, unused: the MCP builds).
 - **Audits:** September review (one item open, TRI-12) and the October Opus 5.5 audit
