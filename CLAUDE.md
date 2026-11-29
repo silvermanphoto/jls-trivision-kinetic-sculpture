@@ -12,12 +12,15 @@ plainly, then follow his instruction.
 
 ## Current state (2026-11-29)
 
-- **On the board:** `TrivisionHWTest_v11`, uploaded 2026-11-29 with 24 V off (serial
+- **On the board:** `TrivisionHWTest_v12`, uploaded 2026-11-29 with 24 V off (serial
   banner read back the same day); it moves nothing until a command is typed. On top of
   v09 it has `r` (v10: each channel in turn makes one full 360 degree turn at 1.5 RPM)
   and `s` (v11: looping face sequence, one prism after another turns 120 degrees at
   2 RPM, round after round until anything is sent; faces are 1067, 1066, 1067 steps; `s`
-  again carries on after a stop). Joel authorised 1.5 and 2 RPM for these
+  again carries on after a stop). v12 makes `s` turn with the direction wire HIGH (the
+  sketch's clockwise) and adds `s-` for the other way. On v11 Joel saw the prisms rock a
+  few degrees back and forth; he was not sure he ran the right command, so whether the
+  motors hold 2 RPM is unconfirmed until `s` runs cleanly on v12. Joel authorised 1.5 and 2 RPM for these
   one-prism-at-a-time tests only, on 2026-11-29; every other command runs at 0.75 RPM and
   the 1 RPM ceiling stands for every other sketch. Opening the serial port resets the
   Mega: with a move under way that is a hard stop with the position forgotten, so never
@@ -57,7 +60,7 @@ plainly, then follow his instruction.
   five prisms before Joel stopped it to move to v11. Joel has not yet said whether the
   channels run in left-to-right order or whether any prism turns the other way, and the
   shaft pitch is still unmeasured: ask before the sync test. Then the extended test: `s`
-  on v11, with the Mac kept awake by `caffeinate` in a Terminal tab. Still to do: copy
+  on v12, with the Mac kept awake by `caffeinate` in a Terminal tab. Still to do: copy
   the tables if any channel is out of order or reversed (fork the sync test to v7.17),
   then upload the sync test with 24 V off and type `g`.
 - **Toolchain (2026-10-17):** AVR board package 1.8.8 (newest); arduino-cli 1.5.1 (newest,
