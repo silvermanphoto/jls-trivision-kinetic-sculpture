@@ -31,10 +31,12 @@ plainly, then follow his instruction.
   and keep the mismatch): 24 V off and square by hand.
 - **Bench cautions (2026-11-29):** touch motor wires only with 24 V off (unplugging a
   motor from a powered driver can destroy it). At power-on each motor settles on the
-  nearest of its rest points, 7.2 degrees apart, so a prism can land up to 3.6 degrees
-  from where it was set (expected from the driver's start-up, not yet observed here). At
-  4.45 in pitch, neighbours 7.2 degrees apart in unison clear by 0.051 in and touch at
-  10 degrees; at 4.70 in the gap is 0.301 in; at 5.12 in they never touch. Measure the
+  nearest of its rest points. The motors are 0.9 degree (17HM19-2004S, 400 full steps),
+  so rest points are 3.6 degrees apart: a prism can land up to 1.8 degrees from where it
+  was set, neighbours up to 3.6 apart (expected from the driver's start-up, not yet
+  observed here; an earlier note said 7.2 and 3.6, assuming 1.8 degree motors). At 4.45 in
+  pitch, neighbours 3.6 degrees apart in unison clear by 0.121 in and touch at 10
+  degrees; at 4.70 in the gap is 0.371 in; at 5.12 in they never touch. Measure the
   shaft pitch at the bench.
 - **Toolchain (2026-10-17):** AVR board package 1.8.8 (newest); arduino-cli 1.5.1 (newest,
   updated 2026-10-17; the three new sketches rebuild to identical sizes); Arduino IDE 2.3.10 (newest, unused: the MCP builds).
