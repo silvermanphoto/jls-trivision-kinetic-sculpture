@@ -38,6 +38,15 @@ plainly, then follow his instruction.
   pitch, neighbours 3.6 degrees apart in unison clear by 0.121 in and touch at 10
   degrees; at 4.70 in the gap is 0.371 in; at 5.12 in they never touch. Measure the
   shaft pitch at the bench.
+- **Bench session 2026-11-29, stopped in step 3:** steps 1 and 2 done (prisms squared,
+  HWTest v09 on the board). Setting the dials, two boards topped out at 0.717 and 0.737 V
+  on the dial's single leg with the dial fully up. Adafruit's schematic (re-read that day:
+  5VOUT, 33 k, 10 k trimmer, wiper to VREF only) gives 1.16 V, so the chip's own 5 V was
+  near 3.1 V: the leading explanation is that 24 V was not reaching those boards. Open
+  check: volts across a board's +24 and GND terminals (meter dial `200`, expect about 24),
+  and whether the prisms resist a light turn. Joel's meter (Klein MM325): the 1 V reading
+  uses the dial position marked `2` and shows 1.000. Joel chose to leave the motors
+  connected while setting dials. Target stays 1.000 V unless the boards cannot reach it.
 - **Toolchain (2026-10-17):** AVR board package 1.8.8 (newest); arduino-cli 1.5.1 (newest,
   updated 2026-10-17; the three new sketches rebuild to identical sizes); Arduino IDE 2.3.10 (newest, unused: the MCP builds).
 - **Audits:** September review (one item open, TRI-12) and the October Opus 5.5 audit
