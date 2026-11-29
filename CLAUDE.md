@@ -10,14 +10,13 @@ physical-label-based instructions over technical jargon. The hardware-safety and
 speed invariants come first; if Joel's instruction conflicts with one, say so once,
 plainly, then follow his instruction.
 
-## Current state (2026-10-17)
+## Current state (2026-11-29)
 
-- **On the board:** `TrivisionHWTest_v04`, the July identification tool (serial banner
-  read 2026-10-17); it moves nothing until a command is typed. Opening the serial port
-  resets the Mega, so with any self-starting sketch on it, read the banner only with
-  24 V off.
-- **Ready, compiled, not uploaded:** show pattern v7.15, test tool `TrivisionHWTest_v09`,
-  and `CCW-1rpm-test_v7_16`: all twelve together, one full turn at 1 RPM CCW on the
+- **On the board:** `TrivisionHWTest_v09`, uploaded 2026-11-29 with 24 V off (serial
+  banner read back the same day); it moves nothing until a command is typed. Opening the
+  serial port resets the Mega, so with any self-starting sketch on it, read the banner
+  only with 24 V off.
+- **Ready, compiled, not uploaded:** show pattern v7.15 and `CCW-1rpm-test_v7_16`: all twelve together, one full turn at 1 RPM CCW on the
   command `g`, eased over 45 degrees each end; anything typed stops it gently.
 - **Next, at the bench (Joel present, each upload approved; sequence approved by Joel
   2026-11-29):** (1) 24 V off, square every prism by hand: the drivers hold the motors
