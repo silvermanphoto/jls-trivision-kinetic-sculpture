@@ -12,10 +12,13 @@ plainly, then follow his instruction.
 
 ## Current state (2026-11-29)
 
-- **On the board:** `TrivisionHWTest_v09`, uploaded 2026-11-29 with 24 V off (serial
-  banner read back the same day); it moves nothing until a command is typed. Opening the
-  serial port resets the Mega, so with any self-starting sketch on it, read the banner
-  only with 24 V off.
+- **On the board:** `TrivisionHWTest_v10`, uploaded 2026-11-29 with 24 V off (serial
+  banner read back the same day); it moves nothing until a command is typed. v10 is v09
+  plus the command `r`: each channel in turn makes one full 360 degree turn (`r3` for one
+  channel) at 1.5 RPM, which Joel authorised for this one-prism-at-a-time test only; every
+  other command runs at 0.75 RPM and the 1 RPM ceiling stands for every other sketch.
+  Opening the serial port resets the Mega, so with any self-starting sketch on it, read
+  the banner only with 24 V off.
 - **Ready, compiled, not uploaded:** show pattern v7.15 and `CCW-1rpm-test_v7_16`: all twelve together, one full turn at 1 RPM CCW on the
   command `g`, eased over 45 degrees each end; anything typed stops it gently.
 - **Next, at the bench (Joel present, each upload approved; sequence approved by Joel
@@ -38,15 +41,15 @@ plainly, then follow his instruction.
   pitch, neighbours 3.6 degrees apart in unison clear by 0.121 in and touch at 10
   degrees; at 4.70 in the gap is 0.371 in; at 5.12 in they never touch. Measure the
   shaft pitch at the bench.
-- **Bench session 2026-11-29, stopped in step 3:** steps 1 and 2 done (prisms squared,
-  HWTest v09 on the board). Setting the dials, two boards topped out at 0.717 and 0.737 V
-  on the dial's single leg with the dial fully up. Adafruit's schematic (re-read that day:
-  5VOUT, 33 k, 10 k trimmer, wiper to VREF only) gives 1.16 V, so the chip's own 5 V was
-  near 3.1 V: the leading explanation is that 24 V was not reaching those boards. Open
-  check: volts across a board's +24 and GND terminals (meter dial `200`, expect about 24),
-  and whether the prisms resist a light turn. Joel's meter (Klein MM325): the 1 V reading
-  uses the dial position marked `2` and shows 1.000. Joel chose to leave the motors
-  connected while setting dials. Target stays 1.000 V unless the boards cannot reach it.
+- **Bench session 2026-11-29:** steps 1 to 3 done. The 0.717 and 0.737 V dial readings
+  were taken with the power supply unplugged and mean nothing. With 24 V on, one dial
+  fully clockwise read 1.293 V (the schematic's 1.163 V is nominal; the trimmer's
+  tolerance moves it), and Joel set all twelve to about 1.000 V with the motors connected.
+  The nudge row (`n` on v09) ran on all twelve channels; order and direction were not
+  recorded, because Joel asked for full turns instead (v10, command `r`). Joel's meter
+  (Klein MM325): the 1 V reading uses the dial position marked `2` and shows 1.000. The
+  serial window is `arduino-cli monitor -p <port> -c baudrate=115200` in the app's
+  Terminal panel; the upload needs it closed with Control-C first.
 - **Toolchain (2026-10-17):** AVR board package 1.8.8 (newest); arduino-cli 1.5.1 (newest,
   updated 2026-10-17; the three new sketches rebuild to identical sizes); Arduino IDE 2.3.10 (newest, unused: the MCP builds).
 - **Audits:** September review (one item open, TRI-12) and the October Opus 5.5 audit
