@@ -12,13 +12,16 @@ plainly, then follow his instruction.
 
 ## Current state (2026-11-29)
 
-- **On the board:** `TrivisionHWTest_v10`, uploaded 2026-11-29 with 24 V off (serial
-  banner read back the same day); it moves nothing until a command is typed. v10 is v09
-  plus the command `r`: each channel in turn makes one full 360 degree turn (`r3` for one
-  channel) at 1.5 RPM, which Joel authorised for this one-prism-at-a-time test only; every
-  other command runs at 0.75 RPM and the 1 RPM ceiling stands for every other sketch.
-  Opening the serial port resets the Mega, so with any self-starting sketch on it, read
-  the banner only with 24 V off.
+- **On the board:** `TrivisionHWTest_v11`, uploaded 2026-11-29 with 24 V off (serial
+  banner read back the same day); it moves nothing until a command is typed. On top of
+  v09 it has `r` (v10: each channel in turn makes one full 360 degree turn at 1.5 RPM)
+  and `s` (v11: looping face sequence, one prism after another turns 120 degrees at
+  2 RPM, round after round until anything is sent; faces are 1067, 1066, 1067 steps; `s`
+  again carries on after a stop). Joel authorised 1.5 and 2 RPM for these
+  one-prism-at-a-time tests only, on 2026-11-29; every other command runs at 0.75 RPM and
+  the 1 RPM ceiling stands for every other sketch. Opening the serial port resets the
+  Mega: with a move under way that is a hard stop with the position forgotten, so never
+  open the port or upload while a prism is turning.
 - **Ready, compiled, not uploaded:** show pattern v7.15 and `CCW-1rpm-test_v7_16`: all twelve together, one full turn at 1 RPM CCW on the
   command `g`, eased over 45 degrees each end; anything typed stops it gently.
 - **Next, at the bench (Joel present, each upload approved; sequence approved by Joel
@@ -49,7 +52,14 @@ plainly, then follow his instruction.
   recorded, because Joel asked for full turns instead (v10, command `r`). Joel's meter
   (Klein MM325): the 1 V reading uses the dial position marked `2` and shows 1.000. The
   serial window is `arduino-cli monitor -p <port> -c baudrate=115200` in the app's
-  Terminal panel; the upload needs it closed with Control-C first.
+  Terminal panel; the upload needs it closed with Control-C first, and only Joel can
+  close a window he has typed in. The full-turn row (`r` on v10) ran through at least
+  five prisms before Joel stopped it to move to v11. Joel has not yet said whether the
+  channels run in left-to-right order or whether any prism turns the other way, and the
+  shaft pitch is still unmeasured: ask before the sync test. Then the extended test: `s`
+  on v11, with the Mac kept awake by `caffeinate` in a Terminal tab. Still to do: copy
+  the tables if any channel is out of order or reversed (fork the sync test to v7.17),
+  then upload the sync test with 24 V off and type `g`.
 - **Toolchain (2026-10-17):** AVR board package 1.8.8 (newest); arduino-cli 1.5.1 (newest,
   updated 2026-10-17; the three new sketches rebuild to identical sizes); Arduino IDE 2.3.10 (newest, unused: the MCP builds).
 - **Audits:** September review (one item open, TRI-12) and the October Opus 5.5 audit
