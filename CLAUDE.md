@@ -19,8 +19,10 @@ plainly, then follow his instruction.
   2 RPM, round after round until anything is sent; faces are 1067, 1066, 1067 steps; `s`
   again carries on after a stop). v12 makes `s` turn with the direction wire HIGH (the
   sketch's clockwise) and adds `s-` for the other way. On v11 Joel saw the prisms rock a
-  few degrees back and forth; he was not sure he ran the right command, so whether the
-  motors hold 2 RPM is unconfirmed until `s` runs cleanly on v12. Joel authorised 1.5 and 2 RPM for these
+  few degrees back and forth; he was not sure he ran the right command, so that sighting is
+  unexplained. On v12 Joel confirmed `s` runs clean at 2 RPM: each prism in turn goes 120
+  degrees clockwise as he sees it (direction wire HIGH) and lands square. He has not said
+  in so many words that channel order equals left-to-right prism order. Joel authorised 1.5 and 2 RPM for these
   one-prism-at-a-time tests only, on 2026-11-29; every other command runs at 0.75 RPM and
   the 1 RPM ceiling stands for every other sketch. Opening the serial port resets the
   Mega: with a move under way that is a hard stop with the position forgotten, so never
