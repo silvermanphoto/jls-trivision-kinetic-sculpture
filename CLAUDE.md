@@ -31,7 +31,15 @@ plainly, then follow his instruction.
   degrees, "full turn" is 360, "spin" is an endless clockwise spin (no command for it yet);
   no direction named means clockwise; several prisms named means together; "ripple" or
   "waterfall" starts are 1 second apart (0.25 at first, then 0.5, then 1, all on 2026-12-04).
-- **On the board:** `TrivisionHWTest_v22`, uploaded 2026-12-04. v21 added the waterfall
+- **On the board:** `TrivisionHWTest_v23`, uploaded 2026-12-04 on Joel's go-ahead. It adds
+  `show`: the total show, the twelve sections of the Blender v20 choreography looping with
+  5 s between rounds, no move faster than tick 63 (5.95 RPM, Joel's 6 RPM limit), each move
+  eased over a run-up of 1 s at most. Rewind slowed to 26 s, finale to twice Blender time;
+  prism 9's big spin runs about 15 s long. About 8.5 minutes a round. Sending anything stops
+  it square (moves finish, each prism turns on to its next face); sending again halts at
+  once. Table in `show_table.h` from `ARDUINO/show_planner/`; chart in `docs/diagrams/`.
+  The show was started on the sculpture 2026-12-04. Waterfall gap set to 1 s that day.
+- **Before v23:** `TrivisionHWTest_v22`, uploaded 2026-12-04. v21 added the waterfall
   (`w 12 1 0.25`: prism 12 turns one face clockwise, 11 starts 0.25 s later, down to 1;
   `w-` counterclockwise); v22 reads the delay to a hundredth of a second. One clockwise
   waterfall 12 to 1 at 0.25 s and 5 RPM ran on Joel's order; the board reported it finished.
