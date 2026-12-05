@@ -10,8 +10,25 @@ physical-label-based instructions over technical jargon. The hardware-safety and
 speed invariants come first; if Joel's instruction conflicts with one, say so once,
 plainly, then follow his instruction.
 
-## Current state (2026-12-04)
+## Current state (2026-12-05)
 
+- **Prisms 7 and 8 lost position on 2026-12-05; cause not found; Hall sensors are next
+  (Joel's decision that night).** After 15 rounds of the show (about 2 h 10 min) prism 7
+  sat one face plus about 20 degrees off. Joel squared it by hand. Then, within 49 turns
+  of all twelve turning together at 5 RPM, prism 8 went off. The board's log shows every
+  move finished and the show table replays to whole faces for every prism, so the program
+  sent the right steps and the motors did not follow. Prisms 7 and 8 are neighbors and so
+  are their drivers (channels 8 and 7, step terminals 42 and 41). Not yet checked: whether
+  those two drivers run hotter than the rest, the shaft couplings, drag, the 24 V feed to
+  that part of the shield. Nothing on the board can see a missed step; the Hall sensors
+  (pins 2 to 13, still not wired) are the cure, so each prism can find home every round.
+- **Running when the session ended:** `ARDUINO/bench_loop.py` sending `g all` over and
+  over through the bench bridge (one face together clockwise at 5 RPM, 1 s rest). To stop
+  it after the current turn, create a file named `loop.stop` in the bridge's folder; then
+  check it has gone with `pgrep -f bench_loop`. The bridge was started from the
+  `confident-bhabha-7fa28c` worktree and its `.bench` folder is there. Stop the loop
+  before any upload or any other command. `g all` sends 1067 steps every face, so the row
+  drifts off square together by one step every three faces.
 - **THE PRISM MAP IS LOCKED (Joel, 2026-12-04: "This may never, ever, ever change by
   accident").** Prisms from the left run on driver channels 1, 2, 3, 4, 6, 5, 8, 7, 9, 10,
   11, 12. The record is `ARDUINO/PRISM_MAP.md`. Never change it, and never write a sketch
