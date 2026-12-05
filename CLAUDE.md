@@ -23,7 +23,12 @@ plainly, then follow his instruction.
   Joel has specifically asked for, and keep using it until he names another. He set 5 RPM
   that day. This replaces the 1 RPM ceiling wherever these notes or the arduino-expert
   skill still mention it.
-- **On the board:** `TrivisionHWTest_v19`, uploaded 2026-12-04: v18 with the run-up and
+- **On the board:** `TrivisionHWTest_v20`, uploaded 2026-12-04: v19 plus `g 1 2`
+  (the listed prisms turn one face together, clockwise), `g- 1 2` (counterclockwise) and
+  `g all`. It does not check that neighbours start square to each other, and a stopped
+  group move is not tracked. Prisms 1 and 2 were sent one face together counterclockwise
+  at 5 RPM on Joel's order; the board reported it finished.
+- **v19** was uploaded 2026-12-04: v18 with the run-up and
   run-down reshaped as an S-curve in speed against time (Joel asked for "true" easing; the
   old square-law table crawled, then leapt to speed). The ramp is set by duration, 3
   seconds at start (my choice of figure, 422 steps at 5 RPM); `ramp 2` changes it until the
