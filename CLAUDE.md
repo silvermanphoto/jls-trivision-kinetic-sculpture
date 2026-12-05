@@ -10,10 +10,21 @@ physical-label-based instructions over technical jargon. The hardware-safety and
 speed invariants come first; if Joel's instruction conflicts with one, say so once,
 plainly, then follow his instruction.
 
-## Current state (2026-11-29)
+## Current state (2026-12-04)
 
-- **On the board:** `TrivisionHWTest_v12`, uploaded 2026-11-29 with 24 V off (serial
-  banner read back the same day); it moves nothing until a command is typed. On top of
+- **On the board:** `TrivisionHWTest_v14`, the prism remapping tool, uploaded 2026-12-04
+  with 24 V off and dry-run over serial the same day (motors unpowered: remap, save, stop,
+  map read back after a restart; then reset to straight). Every number typed is a prism
+  number, counted from the left, looked up in a map kept in the Mega's EEPROM (bytes 0 to
+  19; it survives power-off and uploads). `1` to `12` turns that prism one face clockwise
+  at 2 RPM and asks which prism is turning; the number Joel types corrects the map (the two
+  entries swap) and saves it. `7R` marks a prism that turned counterclockwise, `x` skips,
+  `p` shows the map, `reset` makes it straight. An answer can be typed mid-turn; Enter on
+  its own stops a move. `n`, `a`, `r`, `s`, `t` all go by prism number through the map.
+  When all twelve are confirmed it prints the four pin tables for the choreography
+  sketches, which do not read the EEPROM map themselves. Joel has not yet run the remap
+  on the powered sculpture. v13 (2026-11-29, a number turns one face at 2 RPM) sits
+  between v12 and v14. Notes on v12 follow. On top of
   v09 it has `r` (v10: each channel in turn makes one full 360 degree turn at 1.5 RPM)
   and `s` (v11: looping face sequence, one prism after another turns 120 degrees at
   2 RPM, round after round until anything is sent; faces are 1067, 1066, 1067 steps; `s`
