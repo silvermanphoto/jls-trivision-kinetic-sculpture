@@ -30,7 +30,7 @@ plainly, then follow his instruction.
 - **Joel's bench vocabulary (2026-12-04), unless he says otherwise:** "turn" is 120
   degrees, "full turn" is 360, "spin" is an endless clockwise spin (no command for it yet);
   no direction named means clockwise; several prisms named means together; "ripple" or
-  "waterfall" starts are 0.5 seconds apart (0.25 at first, changed to 0.5 the same day).
+  "waterfall" starts are 1 second apart (0.25 at first, then 0.5, then 1, all on 2026-12-04).
 - **On the board:** `TrivisionHWTest_v22`, uploaded 2026-12-04. v21 added the waterfall
   (`w 12 1 0.25`: prism 12 turns one face clockwise, 11 starts 0.25 s later, down to 1;
   `w-` counterclockwise); v22 reads the delay to a hundredth of a second. One clockwise
