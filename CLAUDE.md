@@ -23,7 +23,10 @@ plainly, then follow his instruction.
   Joel has specifically asked for, and keep using it until he names another. He set 5 RPM
   that day. This replaces the 1 RPM ceiling wherever these notes or the arduino-expert
   skill still mention it.
-- **On the board:** `TrivisionHWTest_v17`, uploaded 2026-12-04. It is v16 with one cruise
+- **On the board:** `TrivisionHWTest_v18`, uploaded 2026-12-04: v17 with the run-up and
+  run-down halved to 100 steps (about 4.6 seconds each end at 5 RPM), asked for by Joel.
+  Not yet seen turning by Joel at this ramp.
+- **v17** was uploaded 2026-12-04. It is v16 with one cruise
   speed for every move, 5 RPM at start (tick count 75); `rpm 3` changes it until the board
   restarts and is sent only with a figure Joel named. The run-up is still 200 steps, about
   9 seconds each end, so a full turn at 5 RPM takes about 29 seconds. Prism 1 made one
