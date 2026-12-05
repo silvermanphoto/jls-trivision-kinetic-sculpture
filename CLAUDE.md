@@ -23,7 +23,21 @@ plainly, then follow his instruction.
   Joel has specifically asked for, and keep using it until he names another. He set 5 RPM
   that day. This replaces the 1 RPM ceiling wherever these notes or the arduino-expert
   skill still mention it.
-- **On the board:** `TrivisionHWTest_v20`, uploaded 2026-12-04: v19 plus `g 1 2`
+- **Collision (Joel, 2026-12-04):** "neighboring prisms cannot touch, i spaced the prisms
+  out so collision is impossible." Treat that as fact: no clearance check is needed before
+  a pattern, and the collision cautions elsewhere in these notes are history. The pitch
+  figure itself is still not written down.
+- **Joel's bench vocabulary (2026-12-04), unless he says otherwise:** "turn" is 120
+  degrees, "full turn" is 360, "spin" is an endless clockwise spin (no command for it yet);
+  no direction named means clockwise; several prisms named means together; "ripple" or
+  "waterfall" starts are 0.25 seconds apart.
+- **On the board:** `TrivisionHWTest_v22`, uploaded 2026-12-04. v21 added the waterfall
+  (`w 12 1 0.25`: prism 12 turns one face clockwise, 11 starts 0.25 s later, down to 1;
+  `w-` counterclockwise); v22 reads the delay to a hundredth of a second. One clockwise
+  waterfall 12 to 1 at 0.25 s and 5 RPM ran on Joel's order; the board reported it finished.
+  Commands are sent from the chat through the bench bridge (below). All twelve together
+  (`g all`, `g- all`) also ran that day.
+- **v20** was uploaded 2026-12-04: v19 plus `g 1 2`
   (the listed prisms turn one face together, clockwise), `g- 1 2` (counterclockwise) and
   `g all`. It does not check that neighbours start square to each other, and a stopped
   group move is not tracked. Prisms 1 and 2 were sent one face together counterclockwise
@@ -166,7 +180,8 @@ Blender scene: **NORTH** and **NORTHWEST**, with image sets **Blind Willie McTel
 - **Speed is mission-critical.** Use only an RPM Joel has specifically asked for;
   there is no other ceiling (Joel, 2026-12-04). The current figure is in Current state. No
   lurching, no racing, no sudden direction change without first decelerating to zero.
-- **Adjacent prisms may collide.** In the simulators' geometry (face 4.2536 in, shafts
+- **Adjacent prisms: superseded 2026-12-04.** Joel has spaced the prisms so they cannot
+  touch (see Current state). The older text follows for the record. Adjacent prisms may collide. In the simulators' geometry (face 4.2536 in, shafts
   4.45 in apart) a prism's corners sweep a 4.91 in circle, so neighbours at different
   angles can touch. The as-built pitch has not been measured (the frame drawings give
   4.45, 4.70 and 5.12 in), so treat contact as possible until it is. Two motion
