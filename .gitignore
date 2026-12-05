@@ -51,3 +51,4 @@ __pycache__/
 # Local settings stay private; project skills are documentation and get tracked.
 .claude/*
 !.claude/skills/
+.bench/
