@@ -19,7 +19,16 @@ plainly, then follow his instruction.
   ten prisms; prisms 5 and 7 are placed by elimination and he has not yet watched them.
   The choreography sketches up to v7.16 still carry straight pin tables: the next fork of
   any of them takes the tables from that file.
-- **On the board:** `TrivisionHWTest_v16`, uploaded 2026-12-04, map read back over serial.
+- **Speed rule (Joel, 2026-12-04):** there is no standing speed ceiling. Use only an RPM
+  Joel has specifically asked for, and keep using it until he names another. He set 5 RPM
+  that day. This replaces the 1 RPM ceiling wherever these notes or the arduino-expert
+  skill still mention it.
+- **On the board:** `TrivisionHWTest_v17`, uploaded 2026-12-04. It is v16 with one cruise
+  speed for every move, 5 RPM at start (tick count 75); `rpm 3` changes it until the board
+  restarts and is sent only with a figure Joel named. The run-up is still 200 steps, about
+  9 seconds each end, so a full turn at 5 RPM takes about 29 seconds. Prism 1 made one
+  full clockwise turn at 5 RPM on Joel's order and the board reported it finished.
+- **v16** was uploaded 2026-12-04, map read back over serial.
   It is v15 with the map fixed in the program (`LOCKED_MAP`): a prism number only turns
   that prism, `reset` is refused, `tables` prints the pin tables, and the EEPROM copy is
   rewritten from the program at start if it differs. After Joel's v15 session every prism
@@ -141,8 +150,8 @@ Blender scene: **NORTH** and **NORTHWEST**, with image sets **Blind Willie McTel
 
 ## Safety invariants (a violation can damage hardware or wreck weeks of work)
 
-- **Speed is mission-critical.** Never exceed a speed Joel has explicitly
-  authorized. Currently authorized maximum is **1 RPM** unless he raises it. No
+- **Speed is mission-critical.** Use only an RPM Joel has specifically asked for;
+  there is no other ceiling (Joel, 2026-12-04). The current figure is in Current state. No
   lurching, no racing, no sudden direction change without first decelerating to zero.
 - **Adjacent prisms may collide.** In the simulators' geometry (face 4.2536 in, shafts
   4.45 in apart) a prism's corners sweep a 4.91 in circle, so neighbours at different
