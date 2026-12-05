@@ -12,7 +12,19 @@ plainly, then follow his instruction.
 
 ## Current state (2026-12-04)
 
-- **On the board:** `TrivisionHWTest_v15`, uploaded 2026-12-04 (banner read back; not
+- **THE PRISM MAP IS LOCKED (Joel, 2026-12-04: "This may never, ever, ever change by
+  accident").** Prisms from the left run on driver channels 1, 2, 3, 4, 6, 5, 8, 7, 9, 10,
+  11, 12. The record is `ARDUINO/PRISM_MAP.md`. Never change it, and never write a sketch
+  or command that can change it, without Joel's say-so in that conversation. Joel watched
+  ten prisms; prisms 5 and 7 are placed by elimination and he has not yet watched them.
+  The choreography sketches up to v7.16 still carry straight pin tables: the next fork of
+  any of them takes the tables from that file.
+- **On the board:** `TrivisionHWTest_v16`, uploaded 2026-12-04, map read back over serial.
+  It is v15 with the map fixed in the program (`LOCKED_MAP`): a prism number only turns
+  that prism, `reset` is refused, `tables` prints the pin tables, and the EEPROM copy is
+  rewritten from the program at start if it differs. After Joel's v15 session every prism
+  was left stopped at an angle; square the row by hand with 24 V off before any move.
+- **v15** was uploaded 2026-12-04 (banner read back; not
   dry-run, the motors may have been powered). It is v14 with two changes Joel asked for
   that day: the remap turn and the looping sequence `s` cruise at 4 RPM (tick count 94,
   3.99 RPM, about 13 seconds a face), authorised for these one-prism-at-a-time moves only;
