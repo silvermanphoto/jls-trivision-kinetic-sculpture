@@ -24,6 +24,12 @@ plainly, then follow his instruction.
   that prism, `reset` is refused, `tables` prints the pin tables, and the EEPROM copy is
   rewritten from the program at start if it differs. After Joel's v15 session every prism
   was left stopped at an angle; square the row by hand with 24 V off before any move.
+- **Commands from the chat (2026-12-04):** `ARDUINO/bench_bridge.py serve <port> .bench`
+  runs detached and holds the serial port open, so the board does not restart between
+  commands; `bench_bridge.py send .bench <seconds> <command>` sends one line and prints the
+  reply. Joel tells Claude what to turn in plain words. The bridge and a serial window
+  cannot both hold the port: stop the bridge before an upload and start it again after.
+  Joel's go-ahead to upload without asking covered the 2026-12-04 session only.
 - **v15** was uploaded 2026-12-04 (banner read back; not
   dry-run, the motors may have been powered). It is v14 with two changes Joel asked for
   that day: the remap turn and the looping sequence `s` cruise at 4 RPM (tick count 94,
