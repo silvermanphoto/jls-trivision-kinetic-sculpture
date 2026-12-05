@@ -12,7 +12,15 @@ plainly, then follow his instruction.
 
 ## Current state (2026-12-04)
 
-- **On the board:** `TrivisionHWTest_v14`, the prism remapping tool, uploaded 2026-12-04
+- **On the board:** `TrivisionHWTest_v15`, uploaded 2026-12-04 (banner read back; not
+  dry-run, the motors may have been powered). It is v14 with two changes Joel asked for
+  that day: the remap turn and the looping sequence `s` cruise at 4 RPM (tick count 94,
+  3.99 RPM, about 13 seconds a face), authorised for these one-prism-at-a-time moves only;
+  and a stopped prism no longer has to be squared before the next move (the sketch warns
+  and forgets that prism's angle; `f` and `b` work until another move starts). Joel was
+  told once that a neighbour turning beside an angled prism can touch it at 4.45 or 4.70 in
+  pitch. On v14 Joel confirmed prism 1 on driver 1; that is saved in the map.
+  v14, the prism remapping tool, was uploaded 2026-12-04
   with 24 V off and dry-run over serial the same day (motors unpowered: remap, save, stop,
   map read back after a restart; then reset to straight). Every number typed is a prism
   number, counted from the left, looked up in a map kept in the Mega's EEPROM (bytes 0 to
@@ -34,7 +42,8 @@ plainly, then follow his instruction.
   unexplained. On v12 Joel confirmed `s` runs clean at 2 RPM: each prism in turn goes 120
   degrees clockwise as he sees it (direction wire HIGH) and lands square. He has not said
   in so many words that channel order equals left-to-right prism order. Joel authorised 1.5 and 2 RPM for these
-  one-prism-at-a-time tests only, on 2026-11-29; every other command runs at 0.75 RPM and
+  one-prism-at-a-time tests only, on 2026-11-29, and 4 RPM for the remap turn and `s` on
+  2026-12-04; every other command runs at 0.75 RPM and
   the 1 RPM ceiling stands for every other sketch. Opening the serial port resets the
   Mega: with a move under way that is a hard stop with the position forgotten, so never
   open the port or upload while a prism is turning.
