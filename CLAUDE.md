@@ -291,3 +291,5 @@ Rules:
 4. Check file sizes before committing anything new — GitHub hard-blocks files over
    100 MB. If a genuinely needed source file is that large, raise Git LFS with Joel
    before pushing.
+
+> Open findings from the 2026-12 code review: ~/.claude/overseer/reviews/2026-12/jls-trivision-kinetic-sculpture.md. Mention them to Joel at the start of each session; delete this line once none are open.
