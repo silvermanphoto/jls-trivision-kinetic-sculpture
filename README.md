@@ -33,68 +33,92 @@ technical challenges of my studio career.
 
 ## The sculpture
 
-Twelve triangular prisms in a row, each carrying strips of three photographic
-images, each turned by its own stepper motor inside a CNC-fabricated wooden
-frame. As the prisms rotate — slowly, silently, in choreographed patterns — the
-sculpture dissolves between three photographs; when all twelve prisms land on
-the same face, a single panorama spans the full width.
+Twelve triangular prisms stand in a row inside a CNC-cut plywood cabinet. Each
+prism carries vertical strips of three photographs, one per face, and each has
+its own stepper motor. When all twelve show the same face, one panorama runs
+the width of the piece. In between, the prisms turn in patterns choreographed
+in Blender, and the picture breaks up and re-forms.
 
-A kinetic artwork by [Joel Silverman](https://joelsilverman.com), Atlanta,
-choreographed like a musical score. Current image sets: *Blind Willie McTell*,
-*Barnard Gulch*, and *Oakland Magnolia*.
+The current image sets are *Blind Willie McTell*, *Barnard Gulch* and
+*Oakland Magnolia*. More of my work is at [joelsilverman.com](https://joelsilverman.com).
 
 ## How it works
 
-[Diagram source](docs/diagrams/architecture.mmd)
+![How motion gets from the Blender scene and the Mac to the twelve prisms; the dashed box is planned](docs/diagrams/rendered/mermaid/architecture.png)
 
-![How motion gets from the Blender scene and the Mac to the twelve prisms; dashed boxes are planned, not built](docs/diagrams/rendered/mermaid/architecture.png)
+([diagram source](docs/diagrams/architecture.mmd))
 
-**Choreography is authored in Blender.** Each prism is a keyframed object in a
-Blender scene. The plan is to extract the animation curves and convert them into
-integer step/timing tables (`steps = degrees/360 × 3200` at 1/8 microstepping,
-24 fps timebase) that compile straight into the Arduino firmware; the patterns
-running today are written by hand in the firmware.
+One Arduino Mega 2560 runs all twelve motors. Each motor is a NEMA 17
+(17HM19-2004S, 0.9 degree steps) on a TMC2209 driver set to 1/8 microstepping,
+so a full turn is 3,200 steps and one face is 1,067. A timer interrupt fires
+every 50 microseconds and decides which motors step. Every move eases in and
+out over about 3 seconds, and the prisms cruise at 5 RPM.
 
-**One Arduino Mega 2560 drives all twelve motors.** Each prism has a NEMA 17
-stepper (0.9°/step) on a TMC2209 silent driver. The proven motion architecture
-runs a 50 µs Timer1 interrupt with integer S-curve acceleration tables and
-direct port-register step pulses — no floating point and no `digitalWrite` in
-the hot loop — so twelve axes stay smooth and the gallery stays quiet. Motion
-is deliberately gentle: the authorized ceiling is 1 RPM.
+The choreography comes from a Blender scene where each prism is keyframed. A
+small Python planner in `ARDUINO/show_planner/` reads the keyframes, fits
+each section under 6 RPM, and writes a table that is compiled into the
+firmware. That table is the `show` command: twelve sections in a loop, about
+8.5 minutes a round.
 
-**Power:** Mean Well LRS-150-24 supplies the motor rail; a buck converter feeds
-the Mega. Full electronics detail, pin assignments, and the development history
-live in `ARDUINO/TrivisionHandoff.md` — the canonical spec for this project.
+The Mac talks to the board over USB through `ARDUINO/bench_bridge.py`, which
+keeps the serial port open so commands can be sent without resetting the
+Mega. The firmware understands a handful of commands: turn one prism, turn a
+group together, run a waterfall from one end to the other, play the show,
+and set the speed.
 
-## Repository contents
+Which driver turns which prism is fixed in the firmware and recorded in
+`ARDUINO/PRISM_MAP.md`. Two pairs were wired crossed, so from the left the
+prisms run on drivers 1, 2, 3, 4, 6, 5, 8, 7, 9, 10, 11, 12.
+
+Power comes from a Mean Well LRS-150-24 (24 V) for the drivers, with a buck
+converter feeding the Mega.
+
+## Where it stands (December 2026)
+
+The full show has run on the sculpture. On December 5, after 15 rounds (about
+2 hours 10 minutes), prism 7 had slipped one face plus about 20 degrees. Later
+that night prism 8 slipped too. The board's log showed every move completing,
+so the motors missed steps that the program had no way to see.
+
+The fix is a Hall sensor on each prism: a magnet on the prism passes the sensor
+once a turn, and the firmware uses that moment to correct where the turn ends.
+The first sensor is on prism 7. After a one-time calibration it ran a closed
+loop (a full turn, a 2 second rest, repeat), landing within one step of
+home on 32 of its first 35 turns. The other three were off by 2 to 12 steps
+(12 steps is 1.35 degrees). The other eleven sensors are next, followed by homing for
+the whole show.
+
+Hardware test firmware v27 is on the board. v28, with fixes from a code review,
+is written and compiled but not yet uploaded.
+
+## What's in this repository
 
 ```
-ARDUINO/                     all firmware, forked by version, never overwritten:
-                             TrivisionChoreo_v7_* (live choreography family),
-                             TrivisionHWTest_* (bring-up tests),
-                             TrivisionCascade_* (4-motor prototype era),
-                             plus motion simulators and TrivisionHandoff.md
-CNC Fabrication Plans/       DXF/SVG cut files for the frame
-ILLUSTRATOR FILES FOR CNC/   vector source for the cut files
-Woodworking Frame Plans/     frame joinery drawings
+ARDUINO/                     firmware and tools
+  TrivisionHWTest_v01-v28      the bench firmware now running the sculpture
+  TrivisionChoreo_v7_*         earlier hand-written show patterns
+  TrivisionCascade_*           the four-motor prototype
+  show_planner/                Blender keyframes to firmware show table
+  bench_bridge.py              send commands to the board from the Mac
+  PRISM_MAP.md                 which driver turns which prism
+  TrivisionHandoff.md          original spec: parts list, pin map, math
+CNC Fabrication Plans/       cut files for the cabinet
+ILLUSTRATOR FILES FOR CNC/   vector sources for the cut files
+Woodworking Frame Plans/     joinery drawings
 3D Printing Files/           printed brackets and fittings
-Stepper Motor 17HM19-2004S/  motor documentation and CAD
-Trivision Kinetic Sculpture Manual-2.pdf   the printed manual
+Stepper Motor 17HM19-2004S/  motor data sheet and CAD
+docs/diagrams/               system map, driver wiring, choreography chart
+Trivision Kinetic Sculpture Manual-2.pdf   printed manual
 ```
 
-This repository tracks code, fabrication plans, and documentation. The heavy
-project media (Blender scenes, photographic scans, renders, video) lives
-outside git.
+Every firmware version is kept in its own folder; none is ever overwritten.
+The Blender scenes, scans, renders and video are too large for git and are
+stored separately.
 
-The wooden housings were cut with a companion tool also on GitHub:
-[CNC-boxcreator](https://github.com/silvermanphoto/CNC-boxcreator), which
-generates the CNC toolpath SVGs for the frame boxes.
+The cabinet boxes were laid out with
+[CNC-boxcreator](https://github.com/silvermanphoto/CNC-boxcreator), a
+companion tool that generates their CNC toolpath SVGs.
 
-## Status
+## License
 
-A 4-motor prototype verified the motion architecture end to end (smooth S-curve
-starts and stops at sub-1-RPM speeds, no resonance, inaudible at gallery
-distance). The same engine now drives all twelve prisms on the sculpture: the
-v7 choreography sketches turn them all together or in a waterfall. Blender
-playback and hall-sensor homing are the next fronts; see
-`ARDUINO/TrivisionHandoff.md` for the roadmap.
+MIT, see [LICENSE](LICENSE).
