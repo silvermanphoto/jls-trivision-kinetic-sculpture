@@ -13,7 +13,7 @@ plainly, then follow his instruction.
 ## Current state (2026-12-17)
 
 - **2026-12-17:** first Hall sensor fitted on prism 7 (signal on terminal 8, powered
-  from its driver's header), HWTest v26 on the board: per-prism Hall calibration (`cal 7`) and a closed loop that starts at power-up (`auto`).
+  from its driver's header), HWTest v27 on the board: prism 7 calibrated, closed loop (turn, rest 2 s) starts at power-up.
   Details, decisions and the open test steps: `SESSION-NOTES.md`.
 
 - **Prisms 7 and 8 lost position on 2026-12-05; cause not found; Hall sensors are next

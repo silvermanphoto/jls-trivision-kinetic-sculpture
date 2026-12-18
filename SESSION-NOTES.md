@@ -40,7 +40,17 @@
   correction. At power-up the loop starts by itself for calibrated prisms; first turn
   searches up to 1.25 turns, and with 24 V off it retries every 3 s. `uncal 7` erases.
   Hall pins table in code: prism 7 = pin 8 only.
-- **Open:** Joel turns on 24 V; send `cal 7` over the bench bridge (running from the
+- **Calibrated 2026-12-17, 24 V on:** prism 7's magnet zone runs from 355.5 deg to
+  2.7 deg clockwise of home (zone about 7.2 deg wide; home sits just inside it). Saved
+  edge: where the magnet LEAVES, 2.7 deg (24 steps). Small margin, but lost steps leave
+  a prism behind, which this edge tolerates. First 8 closed-loop turns: found home,
+  then corrections of 1 step behind, 1 step ahead, then 5 turns exactly on home.
+- **Joel's correction:** the 1 s rest did not read as a full stop (3 s easing creeps
+  at both ends). His choice: keep the 3 s easing, rest 2 s. HWTest v27 does that and
+  fixes a display bug (v25/v26 printed degrees 10 times too large). v27 uploaded;
+  the loop restarted by itself after the upload.
+
+- **Done:** Joel turns on 24 V; send `cal 7` over the bench bridge (running from the
   confident-bhabha worktree, log in `.bench/serial.log`); watch the per-turn
   corrections.
 
