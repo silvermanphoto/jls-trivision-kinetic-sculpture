@@ -10,7 +10,11 @@ physical-label-based instructions over technical jargon. The hardware-safety and
 speed invariants come first; if Joel's instruction conflicts with one, say so once,
 plainly, then follow his instruction.
 
-## Current state (2026-12-05)
+## Current state (2026-12-17)
+
+- **2026-12-17:** first Hall sensor fitted on prism 7 (signal on terminal 8, powered
+  from its driver's header), HWTest v25 on the board with `h` and `h 7 3` readouts.
+  Details, decisions and the open test steps: `SESSION-NOTES.md`.
 
 - **Prisms 7 and 8 lost position on 2026-12-05; cause not found; Hall sensors are next
   (Joel's decision that night).** After 15 rounds of the show (about 2 h 10 min) prism 7
