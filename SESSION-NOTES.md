@@ -26,6 +26,24 @@
   pins 2–7 and 9–13 untouched. First upload attempts failed (board silent, avrdude
   getsync timeout); unplugging and replugging the USB cable fixed it.
 - **Sensor reading at upload:** clear (no magnet), 24 V off.
-- **Open:** hand-turn test with 24 V off (watch the sensor light and the readout);
+- **Later the same day — HWTest v26 uploaded (banner read back), 24 V off.** Joel
+  confirmed the sensor works on 5 V (its light came on; 8 arrivals logged on one hand
+  turn because he rocked the prism back and forth). His request: prism 7's present
+  position is HOME; at 24 V on, only prism 7 moves: full clockwise turn, 1 s rest,
+  forever, closed loop on the sensor. The dead band is wide, so trigger on ONE edge
+  (entering or leaving). Each prism's magnet sits arbitrarily, so each needs its own
+  permanent calibration.
+- **v26 design:** `cal 7` saves present position as home, turns once, records both
+  edges, keeps the one with most margin from the turn's ends, stores it in EEPROM
+  bytes 32-79 (4 per prism), then starts the loop. `auto` loop: each turn the edge
+  sets where the turn ends (only before the run-down begins), reporting the
+  correction. At power-up the loop starts by itself for calibrated prisms; first turn
+  searches up to 1.25 turns, and with 24 V off it retries every 3 s. `uncal 7` erases.
+  Hall pins table in code: prism 7 = pin 8 only.
+- **Open:** Joel turns on 24 V; send `cal 7` over the bench bridge (running from the
+  confident-bhabha worktree, log in `.bench/serial.log`); watch the per-turn
+  corrections.
+
+- **Earlier open list (now done):** hand-turn test with 24 V off (watch the sensor light and the readout);
   then 24 V on and `h 7 3` to check the magnet lands at the same angle each turn;
   then homing code; prisms 7 and 8 losing position (2026-12-05) still unexplained.
