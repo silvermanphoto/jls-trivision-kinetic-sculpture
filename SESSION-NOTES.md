@@ -50,6 +50,20 @@
   fixes a display bug (v25/v26 printed degrees 10 times too large). v27 uploaded;
   the loop restarted by itself after the upload.
 
+- **Fable 5.2 review of v27 (high effort), 2026-12-17:** 13 findings. Serious: commands
+  matched on first letter ("stop" started the all-prism sequence); `f` after a stopped
+  loop turn went to the wrong place. Important: autostart stepped a motor with 24 V off,
+  so 24 V arriving mid-search started at full speed; `rpm` accepted any figure.
+  Joel's choices: a faster `rpm` needs `yes`; r, t, a default to clockwise.
+- **HWTest v28 written and compiled, NOT uploaded:** whole-word commands (any case),
+  loop stop says "type auto" (no f/b), 5 s cancelable countdown at power-up then one
+  search (no magnet = loop stops), rpm-increase confirmation, clockwise defaults.
+  Left open (minor): calibration write order/check byte, expected-edge wrap, dead remap
+  code, 47-character line cut, bridge does not survive a USB drop or a second copy.
+- **USB dropped at 21:22:** the board vanished from the Mac (bridge died, "Device not
+  configured"); the upload could not run. Last loop turns before it: 33 = 12 steps
+  behind, 34 = 9 ahead, 35 = 2 ahead (earlier turns 0-1 step).
+
 - **Done:** Joel turns on 24 V; send `cal 7` over the bench bridge (running from the
   confident-bhabha worktree, log in `.bench/serial.log`); watch the per-turn
   corrections.
